@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ron Fulfillment</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="hero">
+        <div class="hero__text">
+          <p class="hero__eyebrow">Supplier Console</p>
+          <h1>Ron Fulfillment</h1>
+          <p class="hero__subtitle">Capture, validate, and pass Etsy orders with confidence.</p>
+        </div>
+        <span class="status-pill" id="statusTag" data-state="idle">Waiting for selection</span>
+      </header>
+
+      <section class="panel" id="orderCard">
+        <div class="empty-state" id="emptyState">
+          <div class="empty-state__icon" aria-hidden="true">📦</div>
+          <p class="empty-state__title">No order staged</p>
+          <p class="empty-state__copy">Open the Etsy Orders &amp; Shipping page and tap “Select this order” on any card.</p>
+        </div>
+
+        <div class="order hidden" id="orderDetails">
+          <div class="order__main">
+            <div class="order__media">
+              <img id="listingImage" alt="Listing preview" />
+            </div>
+            <div class="order__stack">
+              <p class="order__eyebrow">Listing</p>
+              <p class="order__title" id="listingTitle"></p>
+              <p class="order__customer" id="customerName"></p>
+              <p class="order__id" id="orderId"></p>
+            </div>
+          </div>
+
+          <div class="variation" id="variationBlock" hidden>
+            <p class="variation__label">Variation</p>
+            <pre class="variation__value" id="variation"></pre>
+          </div>
+
+          <div class="address-block">
+            <div class="address-block__header">
+              <h2>Shipping address</h2>
+              <span class="address-badge" id="addressBadge" data-state="missing">Required</span>
+            </div>
+            <pre id="shippingAddress"></pre>
+          </div>
+
+          <div class="meta-grid">
+            <div>
+              <p class="meta-grid__label">Captured</p>
+              <p class="meta-grid__value" id="capturedAt">–</p>
+            </div>
+            <div>
+              <p class="meta-grid__label">Source</p>
+              <a href="#" id="sourceUrl" target="_blank" rel="noreferrer" class="meta-grid__value link">Open order page</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel quality-panel">
+        <div class="panel__head">
+          <div>
+            <p class="panel__eyebrow">Pre-flight check</p>
+            <h2>Data readiness</h2>
+          </div>
+          <button type="button" class="ghost-button" id="refreshBtn">Refresh</button>
+        </div>
+        <ul class="quality-list">
+          <li class="quality__item" id="qualityCustomer" data-state="missing">
+            <span class="quality__icon" aria-hidden="true"></span>
+            <div>
+              <p class="quality__title">Customer name</p>
+              <p class="quality__hint" data-role="hint">Missing</p>
+            </div>
+          </li>
+          <li class="quality__item" id="qualityAddress" data-state="missing">
+            <span class="quality__icon" aria-hidden="true"></span>
+            <div>
+              <p class="quality__title">Shipping address</p>
+              <p class="quality__hint" data-role="hint">Missing</p>
+            </div>
+          </li>
+          <li class="quality__item" id="qualityImage" data-state="missing">
+            <span class="quality__icon" aria-hidden="true"></span>
+            <div>
+              <p class="quality__title">Listing image</p>
+              <p class="quality__hint" data-role="hint">Missing</p>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <section class="panel actions-panel">
+        <div class="flash hidden" id="flash"></div>
+        <div class="actions">
+          <button type="button" class="primary" id="submitBtn">Submit to Ron Fulfillment</button>
+          <button type="button" class="secondary" id="clearBtn">Clear selection</button>
+        </div>
+        <p class="note">
+          Submission is intentionally paused while we finalize the Google Sheet connector. Your captured data stays stored locally.
+        </p>
+      </section>
+    </main>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>
